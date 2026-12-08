@@ -160,6 +160,12 @@ parse (XBRL tables / PDF pages) → map to canonical metrics → upsert DB
   via `DATABASE_URL`) and a local SQLite fallback (`data/processed/reliance_earnings.db`)
   so development works without Docker. Upserts are idempotent; same-identity value
   conflicts are kept-first with a loud warning instead of silent overwrites.
+  - **Why is a ~4.6 MB `.db` committed to git?** Streamlit Community Cloud has no
+    persistent disk and no `DATABASE_URL`, so the deployed dashboard reads this
+    force-added snapshot (`data/processed/*.db` is gitignored for everyone else;
+    the tracked copy stays). Regenerate locally with the extraction pipeline
+    (`scripts/`, see Quick start) and refresh it with
+    `git add -f data/processed/reliance_earnings.db` when facts change.
 - **Coverage**: 644 facts — full P&L per basis, per-segment revenue/EBITDA/EBIT/assets/
   liabilities, OCI, capital, ratios, plus annexure-only comparatives
   (**Q4 FY26**, **Q1 FY26**, **FY26**) that seed future YoY/QoQ reasoning. XBRL↔annexure
