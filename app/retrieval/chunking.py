@@ -18,7 +18,7 @@ import re
 from app.extraction.pdf import _is_value_token
 from app.extraction.xbrl import XBRLParse
 from app.models.chunk import Chunk
-from app.models.document import DocumentRecord, ReportType
+from app.models.document import DocumentRecord
 
 log = logging.getLogger(__name__)
 
@@ -202,7 +202,7 @@ def serialize_pdf_tables(page) -> list[str]:
         except Exception:  # noqa: BLE001
             continue
         lines = [" | ".join((c or "").strip() for c in r).strip(" |") for r in rows]
-        text = "\n".join(l for l in lines if l)
+        text = "\n".join(line for line in lines if line)
         if len(text) >= MIN_CHUNK_CHARS:
             out.append(text)
     return out

@@ -6,7 +6,6 @@ are deterministic without needing PostgreSQL.
 
 from __future__ import annotations
 
-from pathlib import Path
 
 import pytest
 from sqlalchemy import create_engine, select
@@ -155,7 +154,7 @@ def test_xbrl_pdf_cross_source_consistency():
 @needs_seed
 def test_pipeline_idempotent():
     session = _mem_session()
-    first = run_extraction(engine=session.bind)
+    run_extraction(engine=session.bind)
     n = count_facts(session)
     assert n > 200
     second = run_extraction(engine=session.bind)

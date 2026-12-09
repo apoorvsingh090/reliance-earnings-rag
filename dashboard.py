@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import json
 import sys
-from pathlib import Path
 
 sys.path.insert(0, ".")
 
@@ -20,7 +19,7 @@ import streamlit as st
 
 from app.config import get_settings
 from app.financial.display import yoy_delta_label
-from app.financial.query import get_fact, list_facts
+from app.financial.query import list_facts
 from app.models.database import (
     count_chunks,
     count_embeddings,
@@ -70,8 +69,29 @@ def inr_fmt(x: float) -> str:
 def fmt_value(metric: str, v: float) -> str:
     if metric in ("eps_basic", "eps_diluted"):
         return f"₹{v:,.2f}"
-    if "margin" in metric or "ratio" in metric:
+    if "margin" in metric:
         return f"{v:.1f}%"
+    if "ratio" in metric:
+        # Ratios are stored as x (1.1), NOT percents — matches answers.py.
+        return f"{v:,.2f}"
+    return f"₹{inr_fmt(v)} cr"
+
+
+def fmt_fact(row) -> str:
+    """Unit-aware fact formatting for the explorer (mirrors answers.py).
+
+    Previously every value went through inr_fmt (integer rounding), so
+    ratios rendered as '1', margins as '10' and EPS as '15'.
+    """
+    v, unit = row.value, row.unit
+    if unit == "percent":
+        return f"{v:.1f}%"
+    if unit == "pp":
+        return f"{v:+.1f}pp"
+    if unit == "ratio":
+        return f"{v:,.2f}"
+    if unit in ("INR_per_share", "INR"):
+        return f"₹{v:,.2f}"
     return f"₹{inr_fmt(v)} cr"
 
 
@@ -259,11 +279,11 @@ for p in ["Q1 FY26", "Q4 FY26", "Q1 FY27", "FY26"]:
     row = {"Period": p}
     for b in ("consolidated", "standalone"):
         bf = _facts(p, b)
-        vals = [(seg, _get(bf, mchoice, seg)) for seg in
+        vals = [(seg, bf.get((mchoice, seg))) for seg in
                 (None, "o2c", "retail", "digital_services", "oil_and_gas", "others", "total")
-                if _get(bf, mchoice, seg) is not None]
+                if bf.get((mchoice, seg)) is not None]
         row[b.capitalize()] = "; ".join(
-            f"{seg or 'company'}: {inr_fmt(v)}" for seg, v in vals) or "—"
+            f"{seg or 'company'}: {fmt_fact(r)}" for seg, r in vals) or "—"
     erows.append(row)
 st.table(pd.DataFrame(erows).set_index("Period"))
 

@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import pytest
-from sqlalchemy import create_engine
 
 from app.config import get_settings
 from app.models.chunk import Chunk
 from app.models.document import ReportType
-from app.models.database import get_session, init_db
+from app.models.database import get_session
 from app.retrieval.bm25 import BM25Index
 from app.retrieval.citations import (
     Citation,
@@ -18,10 +17,9 @@ from app.retrieval.citations import (
     format_sources_block,
 )
 from app.retrieval.context import build_context
-from app.retrieval.embeddings import HashEmbeddingProvider, SentenceTransformerProvider
+from app.retrieval.embeddings import SentenceTransformerProvider
 from app.retrieval.hybrid import HybridRetriever, fuse_rrf
 from app.retrieval.interfaces import RetrievedChunk
-from app.retrieval.pipeline import run_indexing
 from app.retrieval.retrievers import BM25Retriever, PassthroughReranker, SemanticRetriever
 from app.retrieval.vector_store import LocalVectorStore
 

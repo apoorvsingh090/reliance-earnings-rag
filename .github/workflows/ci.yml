@@ -20,5 +20,9 @@ jobs:
           pip install httpx fastapi uvicorn pytest beautifulsoup4 lxml PyMuPDF rank-bm25
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install sentence-transformers
+      - name: Lint
+        run: |
+          pip install -q "ruff>=0.5,<1"
+          ruff check .
       - name: Run test suite
         run: python -m pytest -q

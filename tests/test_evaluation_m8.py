@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 
-import pytest
 
 from app.evaluation.evaluate import _load_dataset, evaluate_one, run_dataset
 from app.llm.router import QueryClass
