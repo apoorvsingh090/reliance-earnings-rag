@@ -25,8 +25,10 @@ from app.retrieval.embeddings import SentenceTransformerProvider
 from app.retrieval.hybrid import HybridRetriever
 from app.retrieval.retrievers import BM25Retriever, PassthroughReranker, SemanticRetriever
 from app.retrieval.vector_store import LocalVectorStore
+from app.ui_theme import apply_theme
 
-st.set_page_config(page_title="Reliance Earnings Intelligence", layout="wide")
+st.set_page_config(page_title="Reliance Earnings Intelligence", layout="wide", page_icon="🔎")
+apply_theme()
 st.title("Reliance Earnings Intelligence")
 st.caption("Structured facts + hybrid RAG over Reliance earnings filings — every number cited.")
 

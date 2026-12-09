@@ -1,0 +1,9 @@
+# AGORA design system (shared tokens with the epf-plotter redesign):
+# near-black navy, violet primary, blue→violet→pink→peach gradient in CSS.
+[theme]
+base = "dark"
+primaryColor = "#bb9af7"
+backgroundColor = "#05070d"
+secondaryBackgroundColor = "#0d111d"
+textColor = "#e8ecf5"
+font = "sans serif"

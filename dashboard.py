@@ -27,8 +27,10 @@ from app.models.database import (
     count_facts,
     get_session,
 )
+from app.ui_theme import apply_theme
 
-st.set_page_config(page_title="Reliance Earnings Dashboard", layout="wide")
+st.set_page_config(page_title="Reliance Earnings Dashboard", layout="wide", page_icon="📊")
+apply_theme()
 st.title("Reliance Earnings Dashboard")
 st.caption("Structured facts from NSE filings + media release — standalone and consolidated never mixed.")
 
