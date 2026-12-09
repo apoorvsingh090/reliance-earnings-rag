@@ -1,19 +1,33 @@
-# Reliance Earnings Intelligence RAG
+<p align="center">
+  <a href="https://github.com/apoorvsingh090/reliance-earnings-rag/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/apoorvsingh090/reliance-earnings-rag/ci.yml?branch=main" alt="CI"></a>
+  <a href="https://github.com/apoorvsingh090/reliance-earnings-rag/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/apoorvsingh090/reliance-earnings-rag/codeql.yml?branch=main&label=codeql" alt="CodeQL"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
+  <a href="https://reliance-earnings-rag-9ylevrrzjylbt6xkitftjq.streamlit.app/"><img src="https://img.shields.io/badge/live-Streamlit-ff4b4b" alt="Live on Streamlit"></a>
+</p>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/apoorvsingh090/reliance-earnings-rag/ci.yml?branch=main)](https://github.com/apoorvsingh090/reliance-earnings-rag/actions/workflows/ci.yml)
-[![CodeQL](https://img.shields.io/github/actions/workflow/status/apoorvsingh090/reliance-earnings-rag/codeql.yml?branch=main&label=codeql)](https://github.com/apoorvsingh090/reliance-earnings-rag/actions/workflows/codeql.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+# Reliance Earnings Intelligence — numbers you can recompute, answers you can cite
 
-MIT licensed — see [LICENSE](LICENSE).
+> **Chat-with-PDF fails earnings calls. Structured facts + cited RAG doesn't.**
+> XBRL facts in a database (computed exactly), narrative in hybrid retrieval
+> (retrieved with page citations) — and standalone never mixed with consolidated.
 
-A financial-document RAG system for **Reliance Industries Ltd. (NSE: RELIANCE)** that combines
-**structured financial facts** (database) with **unstructured-document RAG** (commentary, explanations,
-guidance) — with hybrid retrieval, a calculation engine, and page-level citations.
+> **Live demo: https://reliance-earnings-rag-9ylevrrzjylbt6xkitftjq.streamlit.app**
+> *(Streamlit Community Cloud; the app sleeps when idle — wake-up takes a moment.)*
+> Status: **Milestones 1–9 complete** — measured evaluation **26/26 pass** on the Q1 FY27 seed set.
 
-> Status: **Milestones 1-9 complete** — ingestion, structured facts, chunking/BM25,
-> hybrid retrieval with citations, calculation engine, grounded answers, Streamlit
-> UI, measured evaluation (**26/26 pass**), and final hardening. This is a finished
-> portfolio project: correct on the Q1 FY27 seed set, extensible by design.
+| "Chat with PDF" RAG | Reliance Earnings Intelligence |
+|---|---|
+| Numbers dumped into vectors, arithmetic by vibes | **Structured XBRL facts** in SQLite/Postgres; growth/margins from a Python calculation engine |
+| Hallucinated figures with confident tone | Grounded answers with **page-level citations**; missing data reads *Data unavailable*, never invented |
+| Standalone/consolidated blended silently | Basis tracked end-to-end (a parser bug here was caught by the conflict guard in dev) |
+| One opaque embedding search | **Hybrid retrieval**: semantic + BM25, numbers kept *out* of vectors |
+| Unmeasured vibes | Measured evaluation set (**26/26**) + leakage/mismatch tests in CI |
+
+## What you'll see when you open it
+
+- **Q&A UI** (`streamlit_app.py`) — ask in plain English ("Compare Jio and Retail revenue growth"), get the route/basis called out, calculations shown, expandable sources
+- **Earnings dashboard** (`dashboard.py`, no LLM key needed) — segment KPIs, trends, and facts straight from the structured DB
+- **Citations everywhere** — every number traces to its filing, page, and table (or says unavailable)
 
 ## 1. Problem
 
